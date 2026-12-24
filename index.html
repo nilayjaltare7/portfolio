@@ -265,7 +265,7 @@
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
   /* ─── ROUTE MAPS (shared dot-and-path language) ─── */
-  .route-v, .route-h { --path: var(--accent-line); position: relative; }
+  .route-h { --path: var(--accent-line); position: relative; }
   .n-dot, .r-dot {
     width: 18px; height: 18px; border-radius: 50%; position: relative; z-index: 2;
     background: var(--bg); border: 4px solid var(--c, var(--accent));
@@ -273,19 +273,22 @@
   }
   section.page:nth-of-type(even) .n-dot, section.page:nth-of-type(even) .r-dot { background: var(--surface); }
 
-  /* Vertical zig-zag route (projects) */
-  .route-v { display: flex; flex-direction: column; gap: 2rem; padding: .5rem 0; }
-  .route-v::before {
-    content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-1px);
-    background: repeating-linear-gradient(to bottom, var(--accent) 0 8px, transparent 8px 16px); opacity: .55;
+  /* Four-across route (projects) */
+  #projects .container { max-width: 1280px; }
+  .p-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .r-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .r-item::before { /* path through the dots */
+    content: ''; position: absolute; top: 8px; left: 0; right: -1rem; height: 2px; opacity: .55;
+    background: repeating-linear-gradient(to right, var(--accent) 0 8px, transparent 8px 16px);
   }
-  .r-item { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; position: relative; }
-  .r-item .r-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-  .r-item .card { grid-column: 1; grid-row: 1; }
-  .r-date { grid-column: 2; grid-row: 1; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); }
-  .r-date small { display: block; font-size: 12px; color: var(--text-3); margin-top: .2rem; }
-  .r-item:nth-child(even) .card { grid-column: 2; }
-  .r-item:nth-child(even) .r-date { grid-column: 1; text-align: right; }
+  .r-item:last-child::before { right: 0; }
+  .r-item .card { flex: 1; padding: 1.2rem; }
+  .r-item .card h3 { font-size: .95rem; }
+  .r-item .bullets li { font-size: .86rem; }
+  .r-date { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); margin: .8rem 0; }
+  .r-date small { display: block; font-size: 12px; color: var(--text-3); margin-top: .15rem; }
+  @media (max-width: 1180px) { .p-grid { grid-template-columns: 1fr 1fr; row-gap: 1.6rem; } .r-item::before { display: none; } }
+  @media (max-width: 700px) { .p-grid { grid-template-columns: 1fr; } }
 
   /* Horizontal route (education) */
   .legend { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.2rem; font-size: .85rem; color: var(--text-2); }
@@ -313,11 +316,6 @@
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-line); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
   @media (max-width: 900px) {
-    .route-v::before { left: 8px; }
-    .r-item { grid-template-columns: 1fr; gap: .6rem; padding-left: 2.2rem; }
-    .r-item .r-dot { left: 8px; top: 8px; transform: translate(-50%, 0); }
-    .r-item .card, .r-item:nth-child(even) .card { grid-column: 1; grid-row: 2; }
-    .r-date, .r-item:nth-child(even) .r-date { grid-column: 1; grid-row: 1; text-align: left; }
     .route-h { grid-template-columns: 1fr; gap: 1.2rem; padding-left: 2.2rem; }
     .node { align-items: stretch; text-align: left; }
     .node::before { top: 0; bottom: -1.2rem; left: -1.45rem; right: auto; width: 2px; height: auto;
@@ -610,40 +608,24 @@
     <div class="sec-head reveal">
       <span class="eyebrow">04 · Projects</span>
       <h2>Project pathway</h2>
-      <p class="lead">From deep-learning experiments to production edge systems and LLM integration, in chronological order.</p>
+      <p class="lead">LLM integration, production edge systems and deep-learning experiments, newest first.</p>
     </div>
 
-    <div class="route-v">
+    <div class="p-grid">
 
       <article class="r-item reveal">
         <span class="r-dot"></span>
-        <div class="r-date">May – Jul 2024<small>Deep learning</small></div>
+        <div class="r-date">Oct 2025 – Jan 2026<small>LLM integration</small></div>
         <div class="card proj-card">
           <div>
-            <h3>Image Colorization via Convolutional Autoencoders</h3>
-            <div class="org">github.com/nilayjaltare7</div>
+            <h3>Claude Integration via Model Context Protocol</h3>
+            <div class="org">Personal project</div>
           </div>
           <ul class="bullets">
-            <li>Skip-Loss CAE reaching <strong>PSNR 28.7 dB</strong> and <strong>SSIM 0.89</strong> — 15% better colour accuracy than a standard CAE.</li>
-            <li>Benchmarked two PyTorch architectures for spatial feature learning.</li>
+            <li>Connected Claude to Notion via MCP for context-aware querying of private technical knowledge.</li>
+            <li>Improved retrieval accuracy without external web search.</li>
           </ul>
-          <div class="tags"><span class="tag">PyTorch</span><span class="tag">CAE</span><span class="tag">Computer Vision</span><span class="tag">OpenCV</span></div>
-        </div>
-      </article>
-
-      <article class="r-item reveal">
-        <span class="r-dot"></span>
-        <div class="r-date">Dec 2024 – Mar 2025<small>Time-series ML</small></div>
-        <div class="card proj-card">
-          <div>
-            <h3>Hybrid LSTM-XGBoost Stock Price Prediction</h3>
-            <div class="org">github.com/nilayjaltare7</div>
-          </div>
-          <ul class="bullets">
-            <li>Modular pipeline over 5+ years of data using TensorFlow/Keras and XGBoost.</li>
-            <li><strong>MAPE 2.3%</strong> and <strong>R² 0.94</strong>, outperforming ARIMA and naive baselines.</li>
-          </ul>
-          <div class="tags"><span class="tag">LSTM</span><span class="tag">XGBoost</span><span class="tag">TensorFlow</span><span class="tag">Time-series</span></div>
+          <div class="tags"><span class="tag">Claude API</span><span class="tag">MCP</span><span class="tag">Notion</span><span class="tag">Python</span></div>
         </div>
       </article>
 
@@ -656,9 +638,8 @@
             <div class="org">Bharat Flow Analytics</div>
           </div>
           <ul class="bullets">
-            <li>Raspberry Pi data logger for critical industrial parameters in the field.</li>
-            <li>Secure MQTT/TLS to AWS IoT Core with <strong>99% transmission reliability</strong>.</li>
-            <li>OTA firmware updates via AWS — <strong>80% faster</strong> deployment, no field visits.</li>
+            <li>Raspberry Pi data logger with secure MQTT/TLS to AWS IoT Core — <strong>99% transmission reliability</strong>.</li>
+            <li>OTA firmware updates — <strong>80% faster</strong> deployment, no field visits.</li>
             <li>AWS SNS alerting cut incident response time by <strong>40%</strong>.</li>
           </ul>
           <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">MQTT/TLS</span><span class="tag">AWS IoT Core</span><span class="tag">OTA</span><span class="tag">Python</span></div>
@@ -667,17 +648,33 @@
 
       <article class="r-item reveal">
         <span class="r-dot"></span>
-        <div class="r-date">Oct 2025 – Jan 2026<small>LLM integration</small></div>
+        <div class="r-date">Dec 2024 – Mar 2025<small>Time-series ML</small></div>
         <div class="card proj-card">
           <div>
-            <h3>Claude Integration via Model Context Protocol</h3>
-            <div class="org">Personal project</div>
+            <h3>Hybrid LSTM-XGBoost Stock Price Prediction</h3>
+            <div class="org">github.com/nilayjaltare7</div>
           </div>
           <ul class="bullets">
-            <li>Connected Claude to Notion via MCP for context-aware querying of private technical knowledge.</li>
-            <li>Bridged LLM capabilities with structured data sources, improving retrieval accuracy without web search.</li>
+            <li>Modular LSTM + XGBoost pipeline over 5+ years of data (TensorFlow/Keras).</li>
+            <li><strong>MAPE 2.3%</strong>, <strong>R² 0.94</strong> — outperforming ARIMA and naive baselines.</li>
           </ul>
-          <div class="tags"><span class="tag">Claude API</span><span class="tag">MCP</span><span class="tag">Notion</span><span class="tag">Python</span></div>
+          <div class="tags"><span class="tag">LSTM</span><span class="tag">XGBoost</span><span class="tag">TensorFlow</span><span class="tag">Time-series</span></div>
+        </div>
+      </article>
+
+      <article class="r-item reveal">
+        <span class="r-dot"></span>
+        <div class="r-date">May – Jul 2024<small>Deep learning</small></div>
+        <div class="card proj-card">
+          <div>
+            <h3>Image Colorization via Convolutional Autoencoders</h3>
+            <div class="org">github.com/nilayjaltare7</div>
+          </div>
+          <ul class="bullets">
+            <li>Skip-Loss CAE: <strong>PSNR 28.7 dB</strong>, <strong>SSIM 0.89</strong> — 15% better colour accuracy than a standard CAE.</li>
+            <li>Benchmarked two PyTorch architectures.</li>
+          </ul>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">CAE</span><span class="tag">Computer Vision</span><span class="tag">OpenCV</span></div>
         </div>
       </article>
 
@@ -865,7 +862,6 @@
               <a class="btn btn-ghost btn-sm" href="https://outlook.live.com/mail/0/deeplink/compose?to=nilayjaltare7@gmail.com&subject=Hello%20Nilay" target="_blank" rel="noopener">Outlook</a>
               <a class="btn btn-ghost btn-sm" href="Nilay_Jaltare_CV.pdf" download>Download CV</a>
             </span></span></li>
-          <li><span class="k">Phone</span><span>+91 8600 400 581 (India)<br>+49 1607612985 (Germany)</span></li>
           <li><span class="k">GitHub</span><a href="https://github.com/nilayjaltare7" target="_blank" rel="noopener">github.com/nilayjaltare7</a></li>
           <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/nilayjaltare7" target="_blank" rel="noopener">linkedin.com/in/nilayjaltare7</a></li>
           <li><span class="k">Location</span><span>Chemnitz, Saxony, Germany · Open to relocation</span></li>
