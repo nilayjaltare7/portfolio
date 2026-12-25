@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://njaltare.uk/" />
 <meta property="og:title" content="Nilay N. Jaltare — ML · IIoT · Embedded Linux Engineer" />
 <meta property="og:description" content="Portfolio of Nilay N. Jaltare — ML, IIoT, and Embedded Linux Engineer based in Chemnitz, Saxony, Germany." />
-<meta property="og:image" content="https://njaltare.uk/profile_photo_v0.jpg" />
+<meta property="og:image" content="https://njaltare.uk/nilay_portfolio_Image.jpeg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -171,12 +171,13 @@
   #intro.leaving { transform: translateY(-100%); opacity: .6; }
   html.no-intro #intro { display: none; }
   .intro-inner { max-width: 640px; animation: rise .9s ease both; }
+  /* Shared by the intro avatar and the About photo: change the crop here and both update */
   .photo {
-    background: url("profile_photo_v0.jpg") 51% 56% / 250% auto no-repeat, var(--surface-alt);
+    background: url("nilay_portfolio_Image.jpeg") center 12% / cover no-repeat, var(--surface-alt);
     border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--accent), 0 14px 36px var(--accent-line);
   }
-  .intro-avatar { width: 128px; height: 128px; margin: 0 auto 1.6rem; border-radius: 50%; }
-  .about-photo { width: 100%; aspect-ratio: 1; border-radius: var(--radius); margin-bottom: 1.25rem; background-size: 190% auto; background-position: 51% 60%; border-width: 0; box-shadow: var(--shadow); }
+  .intro-avatar { width: 168px; height: 168px; margin: 0 auto 1.6rem; border-radius: 50%; }
+  .about-photo { width: 100%; aspect-ratio: 1; border-radius: var(--radius); margin-bottom: 1.25rem; border-width: 0; box-shadow: var(--shadow); }
   .btn-sm { padding: .5rem 1rem; font-size: .85rem; border-radius: 8px; }
   .mail-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
   .prog { margin-top: 2.5rem; }
@@ -272,6 +273,12 @@
     box-shadow: 0 0 0 5px var(--accent-soft);
   }
   section.page:nth-of-type(even) .n-dot, section.page:nth-of-type(even) .r-dot { background: var(--surface); }
+
+  @media (min-width: 1101px) { .route-h.six { grid-template-columns: repeat(6, 1fr); } }
+  #experience .container { max-width: 1280px; }
+  .life-proof { margin-bottom: 2rem; }
+  .life-proof .stat b { font-size: 1.6rem; }
+  .route-h.six .node .n-year { font-size: 12px; }
 
   /* Four-across route (projects) */
   #projects .container { max-width: 1280px; }
@@ -457,13 +464,13 @@
 <!-- ═══ ABOUT ═══ -->
 <section id="about" class="page">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">01 · About</span>
-      <h2>Engineering where hardware meets ML</h2>
-      <p class="lead">A hands-on engineer shipping reliable systems to field hardware.</p>
-    </div>
     <div class="about-grid reveal">
       <div>
+        <div class="sec-head">
+          <span class="eyebrow">01 · About</span>
+          <h2>Engineering where hardware meets ML</h2>
+          <p class="lead">A hands-on engineer shipping reliable systems to field hardware.</p>
+        </div>
         <p>
           I'm a <strong>Machine Learning and IoT Engineer</strong> and currently a Master's student in
           <strong>Embedded Systems at TU Chemnitz</strong>. Until August 2026 I was an SDE-I at Bharat Flow Analytics, Pune,
@@ -482,7 +489,7 @@
         </p>
       </div>
       <div class="card">
-        <div class="photo about-photo" role="img" aria-label="Nilay Jaltare"></div>
+        <div class="photo about-photo" role="img" aria-label="Portrait of Nilay Jaltare"></div>
         <ul class="facts">
           <li><span class="k">Location</span><span>Chemnitz, Saxony, Germany</span></li>
           <li><span class="k">Current</span><span>M.Sc. Embedded Systems · TU Chemnitz</span></li>
@@ -549,7 +556,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow">03 · Experience</span>
       <h2>Where I've worked</h2>
-      <p class="lead">From intern to engineer on a production leak-detection product.</p>
+      <p class="lead">From intern to engineer, working with the team to take products from concept to approval.</p>
     </div>
 
     <div class="timeline">
@@ -559,13 +566,14 @@
           <div><h3>Software Development Engineer – I</h3><div class="org">Bharat Flow Analytics</div></div>
           <div class="when">Jun 2025 – Aug 2026<br>Pune, India</div>
         </div>
-        <p class="tl-sum">ML model design, cloud dashboards, and client-facing delivery for industrial leak detection.</p>
+        <p class="tl-sum">Worked with the team across the product lifecycle for industrial leak detection: planning and requirements, ML and cloud development, live-pipeline trials, and delivery to approval.</p>
         <ul class="bullets">
           <li><strong>Time-series models:</strong> developed and validated LSTM and Transformer classifiers, improving precision and F1 for leak detection.</li>
           <li><strong>Cloud architecture:</strong> AWS monitoring stack (EC2, S3, SNS) with a Gunicorn-served real-time dashboard. <span class="metric">~45% cost savings</span></li>
           <li><strong>Desktop analytics:</strong> Tkinter/PyQt apps packaged as standalone executables for offline field engineers. <span class="metric">+20% UX score</span></li>
           <li><strong>Industrial deployment:</strong> led the move from test to live crude oil pipelines and resolved false-alarm anomalies.</li>
-          <li><strong>Leadership:</strong> managed the lifecycle from concept to field trial across clients, hardware vendors, and interns; mentored interns on ML, IoT, and Linux practices.</li>
+          <li><strong>Product lifecycle:</strong> worked with the team to take multiple products from concept to field trial, through 8–12 live-pipeline beta trials and customer approval; took part in customer-facing meetings and adapted deliverables under tight deadlines.</li>
+          <li><strong>Leadership:</strong> coordinated clients, hardware vendors and interns; mentored interns on ML, IoT and Linux practices.</li>
         </ul>
       </article>
 
@@ -599,6 +607,77 @@
       </article>
 
     </div>
+
+    <h3 class="sub-title">Product lifecycle, as a team</h3>
+    <p class="lead reveal" style="margin-bottom:1.6rem">
+      Across multiple products, I worked with the team through the full lifecycle: from planning and requirements
+      to field trials and approval from a major Indian public-sector oil company.
+    </p>
+
+    <div class="grid g3 life-proof">
+      <div class="card stat reveal"><b>8–12</b><span>Beta trials on live pipelines</span></div>
+      <div class="card stat reveal"><b>Approved</b><span>By a major Indian public-sector oil company</span></div>
+      <div class="card stat reveal"><b>Concept → Field</b><span>Multiple products, end to end</span></div>
+    </div>
+
+    <div class="route-h six">
+
+      <div class="node cert reveal">
+        <span class="n-dot"></span>
+        <div class="n-year">01 · Plan</div>
+        <div class="card">
+          <h3>Team planning</h3>
+          <p>Worked with the team to define scope from operators' real pipeline problems, including customer-facing meetings.</p>
+        </div>
+      </div>
+
+      <div class="node cert reveal">
+        <span class="n-dot"></span>
+        <div class="n-year">02 · Design &amp; build</div>
+        <div class="card">
+          <h3>From need to system</h3>
+          <p>Together with the team, turned requirements into ML models, edge firmware and a cloud dashboard, aligning hardware specs with PCB vendors.</p>
+        </div>
+      </div>
+
+      <div class="node cert reveal">
+        <span class="n-dot"></span>
+        <div class="n-year">03 · Beta trials</div>
+        <div class="card">
+          <h3>8–12 live trials</h3>
+          <p>Product testing, verification of data reception, customer feedback and a firmware update after each round.</p>
+        </div>
+      </div>
+
+      <div class="node cert reveal">
+        <span class="n-dot"></span>
+        <div class="n-year">04 · Refine</div>
+        <div class="card">
+          <h3>Customer-ready UI</h3>
+          <p>Live pipeline data at low latency, with a common colour-coding nomenclature matching industry standards.</p>
+        </div>
+      </div>
+
+      <div class="node cert reveal">
+        <span class="n-dot"></span>
+        <div class="n-year">05 · Adapt</div>
+        <div class="card">
+          <h3>Changes under pressure</h3>
+          <p>Understood customer problems and reshaped deliverables quickly to meet tight deadlines.</p>
+        </div>
+      </div>
+
+      <div class="node degree reveal">
+        <span class="n-dot"></span>
+        <div class="n-year">06 · Approval</div>
+        <div class="card">
+          <h3>Approved for operation</h3>
+          <p>Product approved by a major Indian public-sector oil company, followed by live operation and field support.</p>
+        </div>
+      </div>
+
+    </div>
+
   </div>
 </section>
 

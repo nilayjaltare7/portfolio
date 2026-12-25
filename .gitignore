@@ -1,0 +1,15 @@
+# Source images and archives (not part of the site)
+Images/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / tooling
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json
